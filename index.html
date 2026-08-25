@@ -281,6 +281,91 @@
   .reveal.in{opacity:1; transform:translateY(0);}
 
   ::selection{background:var(--secondary); color:#fff;}
+
+  /* ===== PRODUCTS CATALOG ===== */
+  .products-tools{
+    display:flex; flex-direction:column; gap:14px; margin-bottom:26px;
+    position:sticky; top:64px; z-index:20; background:var(--bg);
+    padding:10px 0 14px;
+  }
+  .products-search{
+    width:100%; padding:14px 18px; border-radius:100px; border:1.5px solid var(--line);
+    font-family:inherit; font-size:14.5px; background:var(--white); color:var(--ink);
+    box-shadow:var(--shadow);
+  }
+  .products-search:focus{outline:none; border-color:var(--secondary);}
+  .cat-scroll{
+    display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none;
+  }
+  .cat-scroll::-webkit-scrollbar{display:none;}
+  .cat-pill{
+    flex-shrink:0; padding:9px 16px; border-radius:100px; border:1.5px solid var(--line);
+    background:var(--white); font-weight:700; font-size:13px; color:var(--ink-soft);
+    white-space:nowrap; transition:all .2s;
+  }
+  .cat-pill.active{background:var(--primary); border-color:var(--primary); color:#fff;}
+
+  .rx-note{
+    display:none; align-items:center; gap:10px; background:#FFF6E5; border:1px solid #FFE1A8;
+    color:#8A5A00; font-weight:700; font-size:13px; padding:12px 16px; border-radius:14px;
+    margin-bottom:18px;
+  }
+  .rx-note.show{display:flex;}
+
+  .products-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:12px;
+  }
+  @media(min-width:640px){ .products-grid{grid-template-columns:repeat(3,1fr);} }
+  .product-card{
+    background:var(--white); border:1px solid var(--line); border-radius:16px;
+    padding:16px 14px; display:flex; flex-direction:column; gap:10px;
+    transition:transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .product-card:hover{transform:translateY(-3px); box-shadow:var(--shadow);}
+  .product-card.selected{border-color:var(--primary); box-shadow:0 0 0 2px rgba(0,102,204,.15);}
+  .product-card.unavailable{opacity:.55;}
+  .product-card .pcat{font-size:11px; font-weight:700; color:var(--secondary);}
+  .product-card h4{font-size:14px; font-weight:800; line-height:1.4; min-height:38px;}
+  .avail-badge{
+    font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:100px;
+    display:inline-flex; align-items:center; gap:4px; width:fit-content;
+  }
+  .avail-badge.yes{background:#E7F9EF; color:#128A47;}
+  .avail-badge.no{background:#FCE9E9; color:#B3261E;}
+  .product-order{
+    margin-top:auto; display:flex; align-items:center; justify-content:center; gap:6px;
+    padding:9px 10px; border-radius:100px; background:#E7F9EF; color:#128A47;
+    font-weight:800; font-size:12px; text-align:center; width:100%; border:none; font-family:inherit;
+  }
+  .product-order.rx{background:#FFF3E0; color:#B25E00;}
+  .product-order.added{background:var(--primary); color:#fff;}
+  .product-order.disabled{background:#F1F1F1; color:#9AA6B2;}
+  .products-empty{
+    text-align:center; padding:50px 20px; color:var(--ink-soft); font-weight:700; display:none;
+  }
+  .products-empty.show{display:block;}
+  .products-count{font-size:12.5px; color:var(--ink-soft); font-weight:700; margin-bottom:4px;}
+
+  /* ===== Cart bar ===== */
+  .cart-bar{
+    position:fixed; left:16px; right:16px; bottom:156px; z-index:59;
+    background:var(--ink); color:#fff; border-radius:18px; padding:14px 16px;
+    display:none; align-items:center; justify-content:space-between; gap:10px;
+    box-shadow:0 14px 34px rgba(4,42,84,.35);
+    animation:cartIn .3s ease;
+  }
+  .cart-bar.show{display:flex;}
+  @keyframes cartIn{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+  .cart-info{font-weight:800; font-size:13px;}
+  .cart-info small{display:block; font-weight:500; font-size:10.5px; color:#B7C6D6; margin-top:2px;}
+  .cart-actions{display:flex; align-items:center; gap:8px; flex-shrink:0;}
+  .cart-send{
+    background:#25D366; color:#fff; font-weight:800; font-size:12.5px; padding:11px 16px;
+    border-radius:100px; border:none; display:flex; align-items:center; gap:6px; white-space:nowrap;
+    font-family:inherit;
+  }
+  .cart-clear{background:rgba(255,255,255,.12); border:none; color:#fff; font-size:15px; width:34px; height:34px; border-radius:50%; flex-shrink:0;}
+
 </style>
 </head>
 <body>
@@ -351,13 +436,38 @@
       <h2 class="sec-title">كل احتياجاتك الصحية في مكان واحد</h2>
     </div>
     <div class="services-grid">
-      <div class="service-card"><div class="service-icon">💊</div><h3>الأدوية</h3></div>
+      <a href="#products" class="service-card"><div class="service-icon">💊</div><h3>الأدوية</h3></a>
       <div class="service-card"><div class="service-icon">👶</div><h3>منتجات الأطفال</h3></div>
       <div class="service-card"><div class="service-icon">✨</div><h3>مستحضرات التجميل</h3></div>
       <div class="service-card"><div class="service-icon">🩺</div><h3>الأجهزة الطبية</h3></div>
       <div class="service-card"><div class="service-icon">🚚</div><h3>خدمة التوصيل</h3></div>
       <div class="service-card"><div class="service-icon">💉</div><h3>المستلزمات الطبية</h3></div>
     </div>
+  </div>
+</section>
+
+<!-- PRODUCTS CATALOG -->
+<section id="products" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">المنتجات</span>
+      <h2 class="sec-title">تصفح الأدوية والمنتجات واطلب اللي يناسبك</h2>
+    </div>
+
+    <div class="products-tools">
+      <input type="text" id="productSearch" class="products-search" placeholder="🔍 ابحث عن دواء أو منتج...">
+      <div class="cat-scroll" id="catScroll">
+        <button class="cat-pill active" data-cat="all">الكل</button>
+      </div>
+    </div>
+
+    <div class="rx-note" id="rxNote">
+      ⚠️ المنتجات دي محتاجة روشتة طبية — اطلبها عبر واتساب وابعت صورة الروشتة في نفس المحادثة.
+    </div>
+
+    <div class="products-count" id="productsCount"></div>
+    <div class="products-grid" id="productsGrid"></div>
+    <div class="products-empty" id="productsEmpty">مفيش منتجات مطابقة للبحث 🔍<br>جرب كلمة تانية أو تواصل معنا مباشرة عبر واتساب.</div>
   </div>
 </section>
 
@@ -455,6 +565,17 @@
 </footer>
 
 <!-- Floating buttons -->
+<div class="cart-bar" id="cartBar">
+  <div class="cart-info">
+    <span id="cartCount">0</span> منتج مختار
+    <small>هيتبعتوا في رسالة واحدة على واتساب</small>
+  </div>
+  <div class="cart-actions">
+    <button class="cart-clear" id="cartClear" aria-label="إفراغ الاختيار">✕</button>
+    <button class="cart-send" id="cartSend">🟢 إرسال الطلب</button>
+  </div>
+</div>
+
 <div class="fab-stack">
   <a class="fab wa" href="https://wa.me/201143884476?text=مرحباً%20صيدلية%20د.%20ليلى%20مختار" target="_blank" rel="noopener" aria-label="واتساب">
     <svg viewBox="0 0 24 24" fill="#fff"><path d="M20.5 3.5A10.7 10.7 0 0 0 12.1 0C6.1 0 1.2 4.9 1.2 10.9c0 1.9.5 3.8 1.4 5.4L1 24l7.9-1.6a10.9 10.9 0 0 0 4.9 1.2c6 0 10.9-4.9 10.9-10.9 0-2.9-1.1-5.6-3.2-7.7zM12.1 21.5c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-4.2.9.9-4.1-.2-.3a8.9 8.9 0 0 1-1.4-4.8c0-4.9 4-8.9 9-8.9 2.4 0 4.6.9 6.3 2.6a8.8 8.8 0 0 1 2.6 6.3c0 5-4 8.9-9 8.9zm4.9-6.6c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.3-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.3-.2-.6-.3z"/></svg>
@@ -465,6 +586,308 @@
 </div>
 
 <script>
+const PHARM_CATEGORIES = {
+  pain:        { label:"مسكنات وخافضات حرارة", icon:"💊", rx:false },
+  coldflu:     { label:"البرد والإنفلونزا",     icon:"🤧", rx:false },
+  digestive:   { label:"الجهاز الهضمي",          icon:"🌿", rx:false },
+  allergy:     { label:"الحساسية والجلد",        icon:"🌸", rx:false },
+  eyeear:      { label:"قطرات العين والأذن",      icon:"👁️", rx:false },
+  now:         { label:"فيتامينات NOW Foods",    icon:"🌱", rx:false },
+  vitamins:    { label:"فيتامينات ومكملات",       icon:"⚡", rx:false },
+  skincare:    { label:"العناية بالبشرة",         icon:"✨", rx:false },
+  haircare:    { label:"العناية بالشعر",          icon:"💇", rx:false },
+  baby:        { label:"منتجات الأطفال",          icon:"👶", rx:false },
+  chronic:     { label:"القلب والضغط والسكر والغدة", icon:"❤️", rx:true },
+  antibiotics: { label:"مضادات حيوية",            icon:"🦠", rx:true },
+  medsupplies: { label:"أجهزة ومستلزمات طبية",    icon:"🩺", rx:false },
+  oral:        { label:"العناية بالفم والأسنان",   icon:"🦷", rx:false },
+  wound:       { label:"الجروح والحروق والبواسير", icon:"🩹", rx:false },
+};
+
+// [English name, category, Arabic alias for search]
+const PHARM_PRODUCTS = [
+  ["Panadol","pain","بانادول"],["Panadol Extra","pain","بانادول اكسترا"],["Panadol Advance","pain","بانادول ادفانس"],
+  ["Adol","pain","أدول"],["Adol Extra","pain","أدول اكسترا"],["Cataflam","pain","كتافلام"],
+  ["Cataflam Fast","pain","كتافلام فاست"],["Brufen","pain","بروفين"],["Voltaren","pain","فولتارين"],
+  ["Voltaren SR","pain","فولتارين اس ار"],["Ponstan","pain","بونستان"],["Rivo","pain","ريفو"],
+  ["Aspocid","pain","أسبوسيد"],["Aspirin Protect 100","pain","أسبرين بروتكت"],["Feldene","pain","فلدين"],
+  ["Catafast","pain","كتافاست"],["Fastflam","pain","فاست فلام"],["Diclac","pain","ديكلاك"],
+  ["Ketofan","pain","كيتوفان"],["Bi-Profenid","pain","باي بروفينيد"],["Adolor","pain","أدولور"],
+  ["Arcoxia","pain","أركوكسيا"],["Mobic","pain","موبيك"],["Diclofen Plus","pain","ديكلوفين بلس"],
+  ["Voltaren Emulgel","pain","فولتارين إيملجل"],["Panadol Joint","pain","بانادول جوينت"],["Cafamol Extra","pain","كفامول اكسترا"],
+
+  ["Panadol Cold & Flu","coldflu","بانادول كولد اند فلو"],["Congestal","coldflu","كونجستال"],
+  ["Antiflu","coldflu","انتيفلو"],["Coldact","coldflu","كولدأكت"],["Tuseran Junior","coldflu","توسيران جونيور"],
+  ["Vicks Vaporub","coldflu","فيكس فيبورب"],["Vicks Sinex","coldflu","فيكس سينكس"],["Rhinathiol","coldflu","رينثيول"],
+  ["Prospan","coldflu","بروسبان"],["Bisolvon","coldflu","بيزولفون"],["Fluimucil","coldflu","فلوميوسيل"],
+  ["Otrivin","coldflu","أوتريفين"],["Coldrex","coldflu","كولدركس"],["Strepsils","coldflu","ستربسلز"],
+  ["123 Cold Syrup","coldflu","شراب وان تو ثري"],["Dolo D","coldflu","دولو دي"],["Dolo D Plus","coldflu","دولو دي بلس"],
+
+  ["Antinal","digestive","انتينال"],["Buscopan","digestive","بوسكوبان"],["Motilium","digestive","موتيليوم"],
+  ["Gaviscon","digestive","جافيسكون"],["Nexium","digestive","نيكسيوم"],["Pariet","digestive","باريت"],
+  ["Controloc","digestive","كنترولوك"],["Debridat","digestive","دبريدات"],["Duspatalin","digestive","دوسباتالين"],
+  ["Imodium","digestive","إيموديوم"],["Dulcolax","digestive","دولكولاكس"],["Duphalac","digestive","دوفالاك"],
+  ["Rifagut","digestive","ريفاجوت"],["Enterogermina","digestive","انتيروجيرمينا"],["Normacol","digestive","نورماكول"],
+  ["Rennie","digestive","ريني"],["Risek","digestive","ريزيك"],["Pantoloc","digestive","بانتولوك"],
+  ["Pantomax","digestive","بانتوماكس"],["Toprazole","digestive","توبرازول"],["Dicetel","digestive","دايسيتيل"],
+  ["Fleet Enema","digestive","حقنة فليت"],["Filtrum","digestive","فيلتروم"],["O.R.S","digestive","او ار اس محلول جفاف"],
+  ["Rehydran-N","digestive","ريهيدران ان"],["Hydro-Safe","digestive","هيدروسيف"],
+
+  ["Zyrtec","allergy","زيرتك"],["Claritine","allergy","كلاريتين"],["Telfast","allergy","تلفاست"],
+  ["Allercet","allergy","اليرسيت"],["Betnovate","allergy","بيتنوفيت"],["Fucidin","allergy","فيوسيدين"],
+  ["Bepanthen","allergy","بيبانثين"],["Sudocrem","allergy","سودوكريم"],["Canesten","allergy","كانيستين"],
+  ["Dermovate","allergy","ديرموفيت"],["Elocon","allergy","إيلوكون"],["Panthenol","allergy","بانثينول"],
+  ["Xyzal","allergy","إكسيزال"],["Aerius","allergy","إيريوس"],["Zaditen","allergy","زاديتين"],["Polaramine","allergy","بولارامين"],
+
+  ["Systane","eyeear","سيستان"],["Isopto Maxitrol","eyeear","ايزوبتو ماكسيترول"],["Fortimox","eyeear","فورتيموكس"],
+  ["Dexatrol","eyeear","ديكساترول"],["Otocalm","eyeear","أوتوكالم"],["Otal","eyeear","أوتال"],["Vitek Ear Drops","eyeear","فيوتك"],
+
+  ["NOW Vitamin C-1000","now",""],["NOW Vitamin D-3 5000 IU","now",""],["NOW Vitamin E","now",""],
+  ["NOW B-50 Complex","now",""],["NOW Magnesium Citrate","now",""],["NOW Zinc 50mg","now",""],
+  ["NOW Calcium & Magnesium","now",""],["NOW Omega-3","now",""],["NOW Melatonin 3mg","now",""],
+  ["NOW Melatonin 10mg","now",""],["NOW Ashwagandha","now",""],["NOW Probiotic-10","now",""],
+  ["NOW Biotin 5000mcg","now",""],["NOW CoQ10","now",""],["NOW Collagen Peptides","now",""],
+  ["NOW Whey Protein Isolate","now",""],["NOW ZMA","now",""],["NOW Glucosamine & Chondroitin","now",""],
+  ["NOW Turmeric Curcumin","now",""],["NOW Elderberry","now",""],["NOW Iron 18mg","now",""],
+  ["NOW L-Carnitine 500mg","now",""],["NOW 5-HTP","now",""],["NOW Saw Palmetto","now",""],
+
+  ["Centrum","vitamins","سنتروم"],["Supradyn","vitamins","سوبرادين"],["Berocca","vitamins","بيروكا"],
+  ["Vitrum","vitamins","فيتروم"],["Pharmaton","vitamins","فارماتون"],["Neurobion","vitamins","نيوروبيون"],
+  ["Neurorubine Forte","vitamins","نيوروروبين فورت"],["Caltrate","vitamins","كالتريت"],["Osteocare","vitamins","أوستيوكير"],
+  ["Sanostol Syrup","vitamins","شراب سانوستول"],["Materna","vitamins","ماترنا"],["Elevit","vitamins","إليفيت"],
+  ["Feroglobin","vitamins","فيروجلوبين"],["Ferrofol","vitamins","فيروفول"],["Zinco Plus","vitamins","زينكو بلس"],
+  ["Milga","vitamins","ميلجا"],["Mineravit","vitamins","مينرافيت"],["Pantogar","vitamins","بانتوجار"],
+  ["Feroben Complex","vitamins","فيروبين كومبليكس"],["Folic Acid 500","vitamins","فوليك أسيد"],
+
+  ["Cetaphil","skincare","سيتافيل"],["Eucerin","skincare","يوسيرين"],["La Roche-Posay Effaclar","skincare","لاروش بوزيه ايفاكلار"],
+  ["Vichy Normaderm","skincare","فيشي نورمادرم"],["CeraVe","skincare","سيرافي"],["Nivea","skincare","نيفيا"],
+  ["Bioderma Sensibio H2O","skincare","بيوديرما سنسيبيو"],["Avene Thermal Spring Water","skincare","افين مياه حرارية"],
+  ["ISDIN Fusion Water SPF50","skincare","إيزدين فيوجن ووتر"],["Neutrogena Hydro Boost","skincare","نيتروجينا هيدروبوست"],
+  ["Acretin","skincare","أكرتين"],["Differin","skincare","ديفرين"],["Fuciderm","skincare","فيوسيدرم"],
+
+  ["Minoxidil Performa 5%","haircare","مينوكسيديل بيرفورما"],["Minoxidil AIG","haircare","مينوكسيديل ايه آي جي"],
+  ["Nutrivam","haircare","نوتريفام"],
+
+  ["Pampers","baby","بامبرز"],["Huggies","baby","هجيز"],["Johnson's Baby","baby","جونسون بيبي"],
+  ["Nan Formula","baby","نان"],["Aptamil","baby","أبتاميل"],["Similac","baby","سيميلاك"],
+  ["Bepanthen Baby","baby","بيبانثين بيبي"],["Infacol Drops","baby","انفاكول"],["Colimix Drops","baby","كوليميكس"],
+  ["Nurofen for Children","baby","نيوروفين للأطفال"],["Adol Drops","baby","أدول نقط"],["Fissan Baby Cream","baby","فيسان بيبي"],
+
+  ["Concor","chronic","كونكور"],["Coversyl","chronic","كوفرسيل"],["Norvasc","chronic","نورفاسك"],
+  ["Amlor","chronic","أملور"],["Zestril","chronic","زيستريل"],["Glucophage","chronic","جلوكوفاج"],
+  ["Amaryl","chronic","أماريل"],["Januvia","chronic","جانوفيا"],["Lipitor","chronic","ليبيتور"],
+  ["Crestor","chronic","كريستور"],["Plavix","chronic","بلافيكس"],["Aspocid Cardio 100","chronic","أسبوسيد كارديو"],
+  ["Aldomet","chronic","الدوميت"],["Natrilix","chronic","ناتريليكس"],["Hydretic","chronic","هيدريتك"],
+  ["Eltroxin","chronic","التروكسين"],["Euthyrox","chronic","يوثيروكس"],
+
+  ["Augmentin","antibiotics","أوجمنتين"],["Amoxil","antibiotics","أموكسيل"],["Zithromax","antibiotics","زيثروماكس"],
+  ["Ciprocin","antibiotics","سيبروسين"],["Klacid","antibiotics","كلاسيد"],["Vibramycin","antibiotics","فايبراميسين"],
+  ["Cephalexin","antibiotics","سيفاليكسين"],["Unasyn","antibiotics","يوناسين"],["Zinnat","antibiotics","زينات"],
+  ["Rovamycine","antibiotics","روفاميسين"],["Flagyl","antibiotics","فلاجيل"],["Curisafe","antibiotics","كيورسيف"],
+  ["Cefodox","antibiotics","سيفودوكس"],["Zithron","antibiotics","زيثرون"],
+
+  ["جهاز قياس ضغط أوماكس","medsupplies",""],["جهاز قياس ضغط أومرون","medsupplies",""],
+  ["ميزان حرارة رقمي","medsupplies",""],["جهاز قياس سكر Accu-Chek","medsupplies",""],
+  ["جهاز قياس سكر ون تاتش","medsupplies",""],["شرائط تحليل سكر","medsupplies",""],
+  ["كمامات طبية","medsupplies",""],["قفازات طبية","medsupplies",""],["شاش طبي","medsupplies",""],
+  ["لاصق طبي","medsupplies",""],["كحول طبي 70%","medsupplies",""],["بيتادين مطهر","medsupplies",""],
+  ["حقن أنسولين","medsupplies",""],["أكياس ثلج طبية","medsupplies",""],
+
+  ["Clearblue Pregnancy Test","medsupplies","كلير بلو اختبار حمل"],["NG Test hCG","medsupplies","ان جي تست"],
+  ["Ovula Pregnancy Test","medsupplies","اوفيولا اختبار حمل"],["SureCheck Pregnancy Test","medsupplies","سيورتشيك"],
+
+  ["Sensodyne","oral","سنسوداين"],["Listerine","oral","ليسترين"],["Colgate Total 12","oral","كولجيت توتال"],
+  ["Signal White Now","oral","سيجنال وايت ناو"],
+
+  ["Fito Cream","wound","فيتو كريم"],["Mebo Ointment","wound","مرهم ميبو"],["Daflon","wound","دافلون"],
+  ["Proctosedyl","wound","بروكتوسيديل"],["Factu","wound","فاكتو"],
+
+  ["Kerovit","vitamins","كيروفيت"],["Ossofortin","vitamins","أوسوفورتين"],["Triactin","vitamins","ترايكتين"],
+
+  ["Pharmaton Kiddi","baby","فارماتون كيدي"],["Tota-Vit","baby","توتا فيت"],["Abidec","baby","أبيديك"],["Well Baby","baby","ويل بيبي"],
+
+  ["CeraVe Moisturizing Cream","skincare","سيرافي كريم مرطب"],["CeraVe Foaming Facial Cleanser","skincare","سيرافي غسول رغوي"],
+  ["CeraVe Hydrating Facial Cleanser","skincare","سيرافي غسول مرطب"],["CeraVe SA Lotion","skincare","سيرافي اس ايه لوشن"],
+  ["CeraVe PM Facial Moisturizer","skincare","سيرافي بي ام"],
+
+  ["Vichy Mineral 89","skincare","فيشي مينرال 89"],["Vichy Aqualia Thermal","skincare","فيشي اكواليا ثيرمال"],
+  ["Vichy Capital Soleil SPF50","skincare","فيشي كابيتال سوليل"],["Vichy Liftactiv","skincare","فيشي ليفت اكتيف"],
+
+  ["La Roche-Posay Effaclar Duo+","skincare","لاروش بوزيه ايفاكلار ديو"],["La Roche-Posay Effaclar Gel","skincare","لاروش بوزيه ايفاكلار جل"],
+  ["La Roche-Posay Anthelios SPF50","skincare","لاروش بوزيه انثيليوس"],["La Roche-Posay Cicaplast Baume B5","skincare","لاروش بوزيه سيكابلاست"],
+  ["La Roche-Posay Toleriane","skincare","لاروش بوزيه توليرين"],
+
+  ["ACM Depiwhite","skincare","ايه سي ام ديبي وايت"],["ACM Sebionex","skincare","ايه سي ام سيبيونكس"],
+  ["ACM Cicastim","skincare","ايه سي ام سيكاستيم"],["ACM Novophane","skincare","ايه سي ام نوفوفين"],
+
+  ["Uriage Depiderm","skincare","يورياج ديبيديرم"],["Uriage Bariederm","skincare","يورياج بارييديرم"],
+  ["Uriage Eau Thermale","skincare","يورياج مياه حرارية"],
+
+  ["Starville Whitening Cream","skincare","ستارفيل كريم تفتيح"],["Starville Micellar Water","skincare","ستارفيل مياه ميسيلار"],
+  ["Starville Acne Gel","skincare","ستارفيل جل حب الشباب"],["Starville Hyaluronic Serum","skincare","ستارفيل سيروم هيالورونيك"],
+  ["Starville Sunscreen Gel SPF50","skincare","ستارفيل واقي شمس"],
+
+  ["Drakon Sunscreen Gel SPF50","skincare","دراكون واقي شمس جل"],["Drakon Sunscreen Spray SPF50","skincare","دراكون واقي شمس سبراي"],
+  ["Drakon Deodorant Roll-on","skincare","دراكون مزيل تعرق"],
+
+  ["Collagra Sunscreen SPF50","skincare","كولاجرا واقي شمس"],["Collagra Face Wash","skincare","كولاجرا غسول وجه"],
+  ["Collagra Whitening Cream","skincare","كولاجرا كريم تفتيح"],["Collagra Deodorant Roll-on","skincare","كولاجرا مزيل تعرق"],
+
+  ["Shaan Body Milk","skincare","شان بودي ميلك"],
+];
+  // ===== PRODUCTS CATALOG =====
+  (function(){
+    const grid = document.getElementById('productsGrid');
+    const empty = document.getElementById('productsEmpty');
+    const countEl = document.getElementById('productsCount');
+    const search = document.getElementById('productSearch');
+    const catScroll = document.getElementById('catScroll');
+    const rxNote = document.getElementById('rxNote');
+    const cartBar = document.getElementById('cartBar');
+    const cartCountEl = document.getElementById('cartCount');
+    const cartSendBtn = document.getElementById('cartSend');
+    const cartClearBtn = document.getElementById('cartClear');
+    const WA_NUMBER = '201143884476';
+
+    // Normalize Arabic text for robust matching: strip diacritics, unify alef/ya/ta-marbuta forms
+    function normalizeAr(s){
+      return (s || '')
+        .replace(/[\u064B-\u065F\u0670]/g,'')   // tashkeel
+        .replace(/[إأآا]/g,'ا')
+        .replace(/ى/g,'ي')
+        .replace(/ة/g,'ه')
+        .replace(/ؤ/g,'و')
+        .replace(/ئ/g,'ي')
+        .toLowerCase()
+        .trim();
+    }
+    // Looser pass: also strips internal alef, to tolerate common spelling
+    // variance in transliterated brand names (e.g. "بنادول" vs "بانادول")
+    function looseAr(s){
+      return normalizeAr(s).replace(/ا/g,'');
+    }
+
+    // build category pills
+    Object.keys(PHARM_CATEGORIES).forEach(key => {
+      const c = PHARM_CATEGORIES[key];
+      const btn = document.createElement('button');
+      btn.className = 'cat-pill';
+      btn.dataset.cat = key;
+      btn.textContent = c.icon + ' ' + c.label;
+      catScroll.appendChild(btn);
+    });
+
+    let activeCat = 'all';
+    let query = '';
+    const cart = new Set(); // selected product names
+
+    function isAvailable(p){
+      return p[3] !== false; // 4th tuple slot: explicit false marks it out of stock
+    }
+
+    function render(){
+      const rawQ = query.trim();
+      const q = normalizeAr(rawQ);
+      const lq = looseAr(rawQ);
+      const filtered = PHARM_PRODUCTS.filter(p => {
+        const [name, cat, arAlias] = p;
+        const matchCat = activeCat === 'all' || cat === activeCat;
+        if(!matchCat) return false;
+        if(!q) return true;
+        const hay = normalizeAr(name) + ' ' + normalizeAr(arAlias || '');
+        if(hay.includes(q)) return true;
+        if(lq.length >= 2){
+          const lhay = looseAr(name) + ' ' + looseAr(arAlias || '');
+          if(lhay.includes(lq)) return true;
+        }
+        return false;
+      });
+
+      grid.innerHTML = '';
+      filtered.forEach(p => {
+        const [name, cat] = p;
+        const meta = PHARM_CATEGORIES[cat];
+        const avail = isAvailable(p);
+        const selected = cart.has(name);
+
+        const card = document.createElement('div');
+        card.className = 'product-card' + (selected ? ' selected' : '') + (avail ? '' : ' unavailable');
+
+        let btnHTML;
+        if(!avail){
+          btnHTML = `<button class="product-order disabled" disabled>غير متوفر حاليًا</button>`;
+        } else if(selected){
+          btnHTML = `<button class="product-order added" data-name="${name}">✓ مضاف للطلب</button>`;
+        } else {
+          btnHTML = `<button class="product-order ${meta.rx ? 'rx' : ''}" data-name="${name}">${meta.rx ? '📋 أضف (روشتة)' : '➕ أضف للطلب'}</button>`;
+        }
+
+        card.innerHTML = `
+          <span class="pcat">${meta.icon} ${meta.label}</span>
+          <h4>${name}</h4>
+          <span class="avail-badge ${avail ? 'yes' : 'no'}">${avail ? '✅ متوفر' : '❌ غير متوفر حاليًا'}</span>
+          ${btnHTML}`;
+        grid.appendChild(card);
+      });
+
+      countEl.textContent = `${filtered.length} منتج`;
+      empty.classList.toggle('show', filtered.length === 0);
+      rxNote.classList.toggle('show', activeCat !== 'all' && PHARM_CATEGORIES[activeCat] && PHARM_CATEGORIES[activeCat].rx);
+    }
+
+    function updateCartBar(){
+      cartCountEl.textContent = cart.size;
+      cartBar.classList.toggle('show', cart.size > 0);
+    }
+
+    function buildCartMessage(){
+      const lines = [...cart].map(name => {
+        const prod = PHARM_PRODUCTS.find(p => p[0] === name);
+        const rx = prod && PHARM_CATEGORIES[prod[1]].rx;
+        return `- ${name}${rx ? ' (محتاج روشتة، هبعتها في نفس المحادثة)' : ''}`;
+      });
+      return `مرحباً، عايز أطلب المنتجات دي:\n${lines.join('\n')}`;
+    }
+
+    catScroll.addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-pill');
+      if(!btn) return;
+      activeCat = btn.dataset.cat;
+      [...catScroll.children].forEach(b => b.classList.toggle('active', b === btn));
+      render();
+    });
+
+    search.addEventListener('input', (e) => {
+      query = e.target.value;
+      render();
+    });
+
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.product-order');
+      if(!btn || btn.disabled || !btn.dataset.name) return;
+      const name = btn.dataset.name;
+      if(cart.has(name)) cart.delete(name);
+      else cart.add(name);
+      render();
+      updateCartBar();
+    });
+
+    cartSendBtn.addEventListener('click', () => {
+      if(cart.size === 0) return;
+      const msg = buildCartMessage();
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+
+    cartClearBtn.addEventListener('click', () => {
+      cart.clear();
+      render();
+      updateCartBar();
+    });
+
+    render();
+  })();
+
+
   // top bar background on scroll
   const topbar = document.getElementById('topbar');
   window.addEventListener('scroll', () => {
